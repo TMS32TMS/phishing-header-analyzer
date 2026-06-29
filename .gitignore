@@ -1,7 +1,1 @@
-venv/ 
-__pycache__/ 
-*.pyc 
-.env 
-node_modules/ 
-dist/ 
-.DS_Store 
+venv/echo __pycache__/echo *.pycecho .envecho node_modules/echo dist/echo .DS_Store
