@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* Base styles for the entire application */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: #f3f4f6; /* bg-gray-100 */
+        color: #000000;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    /* Ensure all headings are clearly visible */
+    h1, h2, h3, h4, h5, h6 {
+        color: #000000;
+        font-weight: 600;
+    }
+
+    h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+    }
+
+    h4 {
+        font-size: 1.125rem;
+        line-height: 1.4;
+    }
+
+    /* Better focus styles for accessibility */
+    *:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+    }
+
+    /* Remove default button styles */
+    button:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+    }
+}
+
+/* Component-specific overrides */
+@layer components {
+    /* Ensure text in cards is readable */
+    .card-heading {
+        color: #000000 !important;
+        font-weight: 700;
+    }
+
+    /* Better link visibility */
+    a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+
+    /* Code blocks should be readable */
+    code {
+        background-color: #e5e7eb;
+        color: #1f2937;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.875em;
+    }
+
+    /* Better scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+    }
+}
+
+/* Utility overrides for maximum contrast */
+@layer utilities {
+    /* Force black text where needed */
+    .text-heading {
+        color: #000000 !important;
+    }
+
+    /* Better contrast for muted text */
+    .text-muted {
+        color: #4b5563 !important;
+    }
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apply animations to results cards */
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Leaflet map container fix */
+.leaflet-container {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Fix for Leaflet marker icons with Vite */
+.leaflet-default-icon-path {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png');
+}
+
+.leaflet-default-shadow-path {
+    background-image: url('https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png');
+}
+
+/* Print styles for reports */
+@media print {
+    body {
+        background-color: white;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+}
+
+/* Responsive font adjustments */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.125rem;
+    }
+}
